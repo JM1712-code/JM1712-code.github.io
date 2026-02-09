@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean-Maxime Radisson - Portfolio Sport & Business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #1a1a1a;
+            --accent: #00ff41;
+            --accent-dark: #00cc33;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --bg: #0a0a0a;
+            --card-bg: rgba(26, 26, 26, 0.8);
+            --f1-red: #e10600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Racing Stripes Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                linear-gradient(45deg, transparent 45%, rgba(0, 255, 65, 0.03) 45%, rgba(0, 255, 65, 0.03) 55%, transparent 55%),
+                linear-gradient(-45deg, transparent 45%, rgba(0, 255, 65, 0.02) 45%, rgba(0, 255, 65, 0.02) 55%, transparent 55%);
+            background-size: 60px 60px;
+            animation: moveStripes 20s linear infinite;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(225, 6, 0, 0.1) 0%, transparent 50%);
+        }
+
+        @keyframes moveStripes {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 60px 60px, -60px -60px; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 0.95;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        .hero-title .highlight {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 255, 65, 0.2);
+            z-index: -1;
+            transform: skewX(-10deg);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            animation: slideUp 1s ease-out 0.6s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin-bottom: 3rem;
+            animation: slideUp 1s ease-out 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideUp 1s ease-out 1s both;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--accent);
+            clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .linkedin-btn {
+            background: #0077b5;
+            color: white;
+            clip-path: polygon(0 0, 95% 0, 100% 100%, 0 100%);
+        }
+
+        .linkedin-btn:hover {
+            background: #006399;
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .about-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .about-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .about-card ul {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .about-card li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-left: 2px solid rgba(0, 255, 65, 0.3);
+            margin-left: 1rem;
+        }
+
+        .about-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-dark));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2rem;
+            transition: all 0.4s;
+            position: relative;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .timeline-year {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .timeline-marker {
+            width: 25px;
+            height: 25px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 10px rgba(0, 255, 65, 0.2), 0 0 20px rgba(0, 255, 65, 0.5);
+            animation: pulse-marker 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-marker {
+            0%, 100% { box-shadow: 0 0 0 10px rgba(0, 255, 65, 0.2), 0 0 20px rgba(0, 255, 65, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 255, 65, 0.1), 0 0 30px rgba(0, 255, 65, 0.7); }
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%);
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .experience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 255, 65, 0.2);
+        }
+
+        .experience-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .experience-card .company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .experience-card ul {
+            color: var(--text-muted);
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .experience-card li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-left: 2px solid rgba(0, 255, 65, 0.3);
+            margin-left: 0.5rem;
+        }
+
+        .experience-card li::before {
+            content: '●';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .skill-category::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--accent);
+            transition: width 0.4s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .skill-category:hover::after {
+            width: 100%;
+        }
+
+        .skill-category h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.8rem 0;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+            transition: all 0.3s;
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-category li:hover {
+            color: var(--text);
+            padding-left: 15px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Passions Section */
+        .passions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .passion-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .passion-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.1));
+            transition: top 0.4s;
+        }
+
+        .passion-card:hover::before {
+            top: 0;
+        }
+
+        .passion-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .passion-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .passion-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .passion-card p {
+            color: var(--text-muted);
+        }
+
+        /* Travel Grid */
+        .travel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .travel-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 0 10%);
+        }
+
+        .travel-item:hover {
+            transform: scale(1.1) rotate(2deg);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+        }
+
+        .travel-flag {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .travel-country {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .travel-year {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 900px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 65, 0.2);
+            padding: 2.5rem;
+            transition: all 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 3rem;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-marker {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Highlight F1 */
+        .f1-highlight {
+            color: var(--f1-red);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">JEAN-MAXIME RADISSON</a>
+            <ul class="nav-links">
+                <li><a href="#about">Profil</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#passions">Passions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏆 AMOS BUSINESS SCHOOL 2026</div>
+            <h1 class="hero-title">
+                JEAN-MAXIME<br>
+                <span class="highlight">RADISSON</span>
+            </h1>
+            <p class="hero-subtitle">Sponsoring • Événementiel • Marketing Sportif</p>
+            <p class="hero-description">
+                Futur étudiant chez AMOS Business School avec une formation en commerce international et une expérience terrain diversifiée. Actuellement en PVT en Australie où je suis auto-entrepreneur partenaire d'une entreprise de collecte d'encombrants et où je perfectionne mon anglais. Passionné de sport de haut niveau, je recherche une alternance en marketing sportif, événementiel ou sponsoring pour septembre 2026.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">22</span>
+                    <span class="stat-label">Ans</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">17</span>
+                    <span class="stat-label">Années Football</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Pays Visités</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2026</span>
+                    <span class="stat-label">AMOS Business School</span>
+                </div>
+            </div>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Me Contacter</a>
+                <a href="https://www.linkedin.com/in/jean-maxime-radisson-97b8b5295/" target="_blank" class="btn linkedin-btn">LinkedIn</a>
+                <a href="#parcours" class="btn btn-secondary">Mon Parcours</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <div class="section-tag">PROFIL</div>
+            <h2 class="section-title">QUI SUIS-JE ?</h2>
+            <p class="section-subtitle">Un profil dynamique et passionné tourné vers le monde du sport</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-card-icon">🎯</div>
+                <h3>MES OBJECTIFS 2026</h3>
+                <ul>
+                    <li>Améliorer mon anglais en Australie</li>
+                    <li>Développer mon réseau dans le business du sport</li>
+                    <li>Développer mes connaissances en sponsoring</li>
+                    <li>Acquérir de l'expérience en marketing et événementiel sportif</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">🌏</div>
+                <h3>PVT EN AUSTRALIE</h3>
+                <ul>
+                    <li>Auto-entrepreneur partenaire de Go Easy Rubbish Removal</li>
+                    <li>Collecte d'encombrants</li>
+                    <li>Perfectionnement de mon anglais</li>
+                    <li>Négociation clients en anglais</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">💪</div>
+                <h3>MES FORCES</h3>
+                <ul>
+                    <li>Esprit d'équipe développé par 17 ans de football</li>
+                    <li>Rigueur et discipline sportive</li>
+                    <li>Adaptabilité internationale</li>
+                    <li>Sens commercial et négociation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="parcours">
+        <div class="section-header">
+            <div class="section-tag">FORMATION</div>
+            <h2 class="section-title">MON PARCOURS</h2>
+            <p class="section-subtitle">Un cheminement entre études commerciales, sport et international</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2021 - 2022</div>
+                    <h4>BAC STMG - Mention Bien</h4>
+                    <p>Lycée Les Chassagnes, Oullins (Rhône) - Internat<br>Spécialisation Mercatique</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022 - 2025</div>
+                    <h4>BUT Techniques de Commercialisation</h4>
+                    <p>Spécialisation Business International - Grenoble<br>Formation Import/Export et stratégie internationale<br>Alternance chez Promocash en 3ème année</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025 - 2026</div>
+                    <h4>PVT en Australie</h4>
+                    <p>Auto-entrepreneur partenaire de Go Easy Rubbish Removal<br>Perfectionnement de l'anglais et expérience internationale<br>Négociation terrain en anglais</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2026 - 2028</div>
+                    <h4>AMOS Business School</h4>
+                    <p>École de management du sport<br>Objectif : Combiner passion pour le sport et expertise commerciale</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header">
+            <div class="section-tag">EXPÉRIENCES</div>
+            <h2 class="section-title">PARCOURS PROFESSIONNEL</h2>
+            <p class="section-subtitle">Expériences variées en commerce, logistique et entrepreneuriat</p>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <h3>SCHNEIDER ELECTRIC</h3>
+                <p class="company">Moirans - Usine | Juillet-Août 2022</p>
+                <ul>
+                    <li>Expérience en milieu industriel</li>
+                    <li>Travail en équipe sur chaîne de production</li>
+                    <li>Discipline et respect des normes</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>PACK UP</h3>
+                <p class="company">Saint-Étienne-de-Crossey - Usine | Juillet-Août 2023 & Juillet-Août 2024</p>
+                <ul>
+                    <li>Travail en équipe en environnement industriel</li>
+                    <li>Respect des cadences et des délais</li>
+                    <li>Rigueur et organisation</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>INTERSPORT</h3>
+                <p class="company">Stage en magasin | Avril 2023</p>
+                <ul>
+                    <li>Mise en rayon quotidienne et réassort des articles</li>
+                    <li>Conseil client</li>
+                    <li>Gestion des stocks</li>
+                    <li>Installation de PLV</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>PARABOOT</h3>
+                <p class="company">E-commerce & Animation Commerciale | Avril-Juin 2024</p>
+                <ul>
+                    <li>Animation de l'activité e-commerce saison SS24</li>
+                    <li>Animation de l'activité commerciale en boutique SS24</li>
+                    <li>Préparation du lancement e-commerce saison FW24</li>
+                    <li>Benchmark et définition du nouveau programme de fidélité</li>
+                    <li>Veille concurrentielle</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>PROMOCASH VOIRON</h3>
+                <p class="company">Alternance BUT TC (3ème année) | Septembre 2024 - Octobre 2025</p>
+                <ul>
+                    <li>Gestion des approvisionnements et stocks</li>
+                    <li>Conseil aux clients professionnels B2B</li>
+                    <li>Merchandising et organisation des rayons</li>
+                    <li>Prospection terrain et phoning</li>
+                    <li>Animation commerciale</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <h3>GO EASY RUBBISH REMOVAL</h3>
+                <p class="company">Australie - Auto-Entrepreneur Partenaire | Octobre 2025 - Mai 2026</p>
+                <ul>
+                    <li>Collecte d'encombrants</li>
+                    <li>Négociation clients en anglais</li>
+                    <li>Gestion du stress commercial en environnement international</li>
+                    <li>Perfectionnement de l'anglais</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="competences">
+        <div class="section-header">
+            <div class="section-tag">EXPERTISE</div>
+            <h2 class="section-title">COMPÉTENCES</h2>
+            <p class="section-subtitle">Un mix de compétences commerciales, internationales et terrain</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>COMMERCE INTERNATIONAL</h3>
+                <ul>
+                    <li>Import/Export</li>
+                    <li>Développement à l'international</li>
+                    <li>Stratégie commerciale globale</li>
+                    <li>Adaptabilité culturelle</li>
+                    <li>Négociation interculturelle</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>VENTE & MARKETING</h3>
+                <ul>
+                    <li>Vente complexe B2B</li>
+                    <li>Prospection terrain</li>
+                    <li>Conseil client</li>
+                    <li>Animation commerciale</li>
+                    <li>Plans de communication</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>OPÉRATIONNEL</h3>
+                <ul>
+                    <li>Gestion de stock</li>
+                    <li>Merchandising</li>
+                    <li>Logistique</li>
+                    <li>Organisation terrain</li>
+                    <li>Travail en environnement industriel</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>ENTREPRENEURIAT</h3>
+                <ul>
+                    <li>Auto-entrepreneur en Australie</li>
+                    <li>Négociation en anglais</li>
+                    <li>Gestion du stress commercial</li>
+                    <li>Autonomie et prise d'initiative</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>SAVOIR-ÊTRE</h3>
+                <ul>
+                    <li>Esprit d'équipe (football 17 ans)</li>
+                    <li>Rigueur et discipline sportive</li>
+                    <li>Résilience et persévérance</li>
+                    <li>Adaptabilité internationale</li>
+                    <li>Leadership et engagement</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>LANGUES</h3>
+                <ul>
+                    <li>Français : Langue maternelle</li>
+                    <li>Anglais : Tenir des discussions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="passions">
+        <div class="section-header">
+            <div class="section-tag">SPORT & PASSIONS</div>
+            <h2 class="section-title">MES PASSIONS</h2>
+            <p class="section-subtitle">Le sport au cœur de mon identité et de mon projet professionnel</p>
+        </div>
+        <div class="passions-grid">
+            <div class="passion-card">
+                <div class="passion-icon">⚽</div>
+                <h3>FOOTBALL</h3>
+                <p>17 ans en compétition<br>Niveau départemental et régional</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-icon">🦁</div>
+                <h3>OLYMPIQUE LYONNAIS</h3>
+                <p>Fan inconditionnel<br>Nombreux matchs au stade</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-icon">🏎️</div>
+                <h3>FORMULE 1</h3>
+                <p>Passionné de F1<br><span class="f1-highlight">Fan de Lewis Hamilton</span></p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-icon">🏁</div>
+                <h3>GRANDS PRIX</h3>
+                <p>GP de France 2022<br>GP d'Australie 2026</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-icon">🎾</div>
+                <h3>TENNIS</h3>
+                <p>Passionné des Grands Chelems<br>Open d'Australie</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-icon">⛷️</div>
+                <h3>SKI</h3>
+                <p>17 ans de pratique<br>Niveau confirmé</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <div class="section-tag">INTERNATIONAL</div>
+            <h2 class="section-title">MES VOYAGES</h2>
+            <p class="section-subtitle">Une ouverture internationale qui nourrit ma vision du business du sport</p>
+        </div>
+        <div class="travel-grid">
+            <div class="travel-item">
+                <div class="travel-flag">🇪🇸</div>
+                <div class="travel-country">Espagne</div>
+                <div class="travel-year">2015</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇮🇹</div>
+                <div class="travel-country">Italie</div>
+                <div class="travel-year">2016</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇩🇪</div>
+                <div class="travel-country">Allemagne</div>
+                <div class="travel-year">2018 & 2019</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇵🇹</div>
+                <div class="travel-country">Portugal</div>
+                <div class="travel-year">2016</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇦🇪</div>
+                <div class="travel-country">Dubaï</div>
+                <div class="travel-year">2017 & 2021</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇹🇭</div>
+                <div class="travel-country">Thaïlande</div>
+                <div class="travel-year">2018</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+                <div class="travel-country">Écosse</div>
+                <div class="travel-year">2019</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇬🇵</div>
+                <div class="travel-country">Guadeloupe</div>
+                <div class="travel-year">2024</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇺🇸</div>
+                <div class="travel-country">États-Unis</div>
+                <div class="travel-year">2025</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇦🇺</div>
+                <div class="travel-country">Australie</div>
+                <div class="travel-year">2025-2026</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇵🇭</div>
+                <div class="travel-country">Philippines</div>
+                <div class="travel-year">2026</div>
+            </div>
+            <div class="travel-item">
+                <div class="travel-flag">🇸🇬</div>
+                <div class="travel-country">Singapour</div>
+                <div class="travel-year">2026</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-tag">CONTACT</div>
+            <h2 class="section-title">CONNECTONS-NOUS</h2>
+            <p class="section-subtitle">Prêt à échanger sur le business du sport et les opportunités professionnelles</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h4>LOCALISATION</h4>
+                    <p>Actuellement : Australie, Melbourne (PVT)<br>Origine : Pays Voironnais (38)</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h4>EMAIL</h4>
+                    <p><a href="mailto:jmradisson9@gmail.com">jmradisson9@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h4>TÉLÉPHONE</h4>
+                    <p>France : <a href="tel:+33674140811">+33 6 74 14 08 11</a><br>
+                    Australie : <a href="tel:+61493525040">+61 493 525 040</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h4>LINKEDIN</h4>
+                    <p><a href="https://www.linkedin.com/in/jean-maxime-radisson-97b8b5295/" target="_blank">Jean-Maxime Radisson</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🎯</div>
+                    <h4>DISPONIBILITÉ</h4>
+                    <p>Recherche alternance<br>Marketing / Événementiel / Sponsoring<br>Septembre 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025-2026 Jean-Maxime Radisson - Future étudiant AMOS Business School - Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
